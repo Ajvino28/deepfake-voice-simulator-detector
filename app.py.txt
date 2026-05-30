@@ -1,0 +1,37 @@
+import streamlit as st
+import numpy as np
+from gtts import gTTS
+import librosa
+
+st.set_page_config(page_title="Vishing Armor", layout="wide")
+st.title("🛡️ Deepfake Voice Phishing Simulator & Detector")
+
+tab1, tab2 = st.tabs(["🎭 Vishing Simulator", "🔍 Deepfake Detector"])
+
+with tab1:
+    st.header("Simulate an AI Voice Phishing Attack")
+    st.caption("Use this strictly for cybersecurity awareness training.")
+
+    target = st.text_input("Target Employee Name:", "John Doe")
+    scenario = st.selectbox("Select Scenario:", ["Urgent Wire Transfer", "IT Password Reset"])
+
+    if st.button("Generate & Play Vishing Call"):
+        # Simple scenario generation logic
+        text_script = f"Hello {target}. This is an urgent request regarding a {scenario}. Please act immediately."
+        st.write(f"**Audio Script:** *\"{text_script}\"*")
+
+        # Generate audio
+        tts = gTTS(text=text_script, lang='en')
+        tts.save("simulation_temp.mp3")
+        st.audio("simulation_temp.mp3", format="audio/mp3")
+
+with tab2:
+    st.header("Analyze Audio Authenticity")
+    uploaded_file = st.file_uploader("Upload a suspicious voice clip (.wav, .mp3)", type=["wav", "mp3"])
+
+    if uploaded_file is not None:
+        st.audio(uploaded_file)
+        if st.button("Run Deepfake Analysis"):
+            with st.spinner("Analyzing spectral patterns..."):
+                # Basic placeholder detection logic for structural setup
+                st.info("Analysis Complete. (Note: Connect a trained model file to view real-time statistical confidence scores).")
